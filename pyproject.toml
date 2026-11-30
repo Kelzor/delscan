@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "delscan"
-version = "0.3.2"
+version = "0.3.3"
 description = "Coverage-based deletion discovery and genotyping from short-read BAMs, with a phylogenetic view of the losses"
 readme = "README.md"
-license = "MIT"
+license = "GPL-3.0-only"
 license-files = ["LICENSE"]
 requires-python = ">=3.9"
 dependencies = ["numpy", "pysam"]

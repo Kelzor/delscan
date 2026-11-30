@@ -140,4 +140,6 @@ See `docs/tree.md`.
 
 ## License
 
-MIT. See `LICENSE`.
+GPL-3.0-only (GNU General Public License, version 3). See `LICENSE`.
+
+Release v0.3.2 was published under the MIT License, and copies obtained under that license remain under it. Releases from v0.3.3 onward are GPL-3.0-only.
