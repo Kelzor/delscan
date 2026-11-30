@@ -137,3 +137,7 @@ See `docs/tree.md`.
   them once.
 - At high coverage the negative-binomial left tail is already somewhat liberal; treat per-window
   p-values as screening statistics.
+
+## License
+
+MIT. See `LICENSE`.
