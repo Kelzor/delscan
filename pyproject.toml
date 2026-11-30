@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "delscan"
-version = "0.3.0"
+version = "0.3.1"
 description = "Coverage-based deletion discovery and genotyping from short-read BAMs, with a phylogenetic view of the losses"
 readme = "README.md"
 requires-python = ">=3.9"

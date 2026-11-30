@@ -17,7 +17,13 @@ if [ -d "$HERE/.git" ] && [ -n "$(git -C "$HERE" status --porcelain)" ]; then
   exit 1
 fi
 
-"$PY" -m pip install --no-deps --no-build-isolation --force-reinstall "$HERE"
+# Build from a clean copy of the commit in a local temporary directory, not in place: building in the
+# checkout fails on some network filesystems (setuptools cannot delete its own build directory), and a
+# copy of HEAD guarantees the installed code is exactly the recorded commit.
+SRC=$(mktemp -d "${TMPDIR:-/tmp}/delscan-install.XXXXXX")
+trap 'rm -rf "$SRC"' EXIT
+if [ -d "$HERE/.git" ]; then git -C "$HERE" archive HEAD | tar -x -C "$SRC"; else cp -R "$HERE/." "$SRC/"; fi
+"$PY" -m pip install --no-deps --no-build-isolation --force-reinstall "$SRC"
 PREFIX=$("$PY" -c 'import sys; print(sys.prefix)')
 mkdir -p "$PREFIX/share/delscan"
 {
