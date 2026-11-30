@@ -1,0 +1,11 @@
+name: delscan
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - pysam=0.24.1
+  - numpy=2.5.4
+  - pip
+  - setuptools
+  - wheel

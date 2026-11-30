@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "delscan"
+version = "0.3.0"
+description = "Coverage-based deletion discovery and genotyping from short-read BAMs, with a phylogenetic view of the losses"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy", "pysam"]
+authors = [{ name = "Kelly Blevins" }]
+
+[project.scripts]
+delscan = "delscan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
