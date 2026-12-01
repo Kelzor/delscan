@@ -7,15 +7,16 @@ Built for ancient DNA mapped end-to-end with `bwa aln`, where SV callers have
 nothing to work with (no soft clips, few or no read pairs). The only evidence a
 deletion leaves is a stretch of reference that no read covers, so the question
 for every gap is: *how unlikely is a gap this long, given this sample's read
-density right next to it?* A 300 bp gap is meaningless at 3x and decisive at
-100x; a threshold on depth cannot tell those apart, a read-count model can.
+density right next to it?* The same gap length means different things at
+different coverage, and a fixed threshold on depth cannot tell regions that are
+empty from regions that are merely depleted; a read-count model can.
 
 Model
 -----
 Reads start along the genome at a local rate lambda (starts per bp), estimated
-from the unmasked flanks of each interval (2 kb each side by default, skipping
-the read-length zone next to the gap, where starts are depleted by a real
-deletion). The number of reads expected to overlap an interval of length L is
+from the unmasked flanks of each interval (2 kb each side by default; on the
+upstream side one read length next to the gap is skipped, because reads starting
+there would overlap the gap and are depleted by a real deletion). The number of reads expected to overlap an interval of length L is
 
     mu = lambda * (L + mean_aligned_read_length - 1)
 
