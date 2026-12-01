@@ -48,6 +48,37 @@ locus (nothing else is partly depleted) modest per-genome evidence suffices; on 
 least one genome must have a strong call. Calls that relied on the global read rate (because the
 local flank was itself deleted) count as weak.
 
+The tier belongs to the **region**: it is computed once, and every loss event in that region
+carries it. Only samples with statistical power are counted (NOPOWER samples are left out).
+
+### What is measured
+
+Each powered sample has an observed/expected read ratio at the region (obs/exp), where expected
+comes from the sample's own flank read density.
+
+| Quantity | Definition |
+|---|---|
+| empty | obs/exp < 0.10 |
+| depleted | obs/exp < 0.40 (includes the empty samples) |
+| sharpness | number depleted / number empty |
+| pan-absence | number empty / number powered |
+| strong call | flank-derived read rate, breadth <= 0.40, log10 p <= -15, flanks at least 70% covered |
+
+A real deletion is present or absent, so about as many samples are depleted as are empty and
+sharpness is near 1. A ratio above 1.15 ("dirty") means many samples are only partly depleted,
+which is what a coverage-depletion window looks like, not a deletion.
+
+### The decision
+
+| Tier | Condition |
+|---|---|
+| `rejected` | 90% or more of powered samples are empty (pan-absent), or at least half the region is masked, or no sample is empty, or the region is dirty (sharpness > 1.15) or uncalibrated (more than half the lost calls use the global read rate) and has no strong call |
+| `confirmed` | not rejected, and neither dirty nor uncalibrated |
+| `provisional` | dirty or uncalibrated, but at least one sample has a strong call |
+
+`delscan tree` draws confirmed and provisional regions by default (`--tiers`), and each region's
+`tier` and `tier_reasons` are columns in the events table.
+
 ## The page
 
 Self-contained and offline. Filters: tier, max events per locus, minimum size, gene-overlap only,
